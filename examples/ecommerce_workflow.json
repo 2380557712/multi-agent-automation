@@ -1,0 +1,15 @@
+{
+  "id": "ecommerce-full-automation",
+  "name": "E-Commerce Full Automation Pipeline",
+  "version": "2.0.0",
+  "parallel_groups": [["monitor","profile"],["campaign","tickets","trends"],["personalize","optimize"]],
+  "tasks": [
+    {"id":"monitor","agent":"data_analysis","type":"monitor","data":{"metrics":{"dau":45200,"conversion":3.8,"cart_abandon":42,"csat":4.2},"thresholds":{"cart_abandon":35}}},
+    {"id":"profile","agent":"marketing","type":"user_profiling","data":{"user_ids":["u_1001","u_1002","u_1003","u_1004","u_1005"]}},
+    {"id":"campaign","agent":"marketing","type":"campaign_generation","data":{"audience":"high_value","budget":120000,"season":"spring_sale"}},
+    {"id":"tickets","agent":"customer_service","type":"ticket_classification","data":{"ticket_id":"TKT-0842","content":"Order #ORD-88472 hasn't shipped in 5 days, payment processed. Need help.","customer_tier":"vip"}},
+    {"id":"trends","agent":"data_analysis","type":"trend_analysis","data":{"period":"30d","history":[{"date":"2026-04-01","value":120},{"date":"2026-04-08","value":145},{"date":"2026-04-15","value":132},{"date":"2026-04-22","value":168},{"date":"2026-04-29","value":185}]}},
+    {"id":"personalize","agent":"marketing","type":"content_personalization","data":{"users":[{"user_id":"u_1001","segment":"high_value"},{"user_id":"u_1002","segment":"vip"},{"user_id":"u_1003","segment":"general"}],"templates":["spring_sale_v1","vip_v2"]}},
+    {"id":"optimize","agent":"data_analysis","type":"optimization","data":{"analysis":{"trends":[{"metric":"conversion","direction":"upward","change_pct":12.5},{"metric":"cart_abandon","direction":"upward","change_pct":8.3}]}}}
+  ]
+}
